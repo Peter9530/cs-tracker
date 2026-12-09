@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CS Tracker</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="viz-root">
+    <header class="topbar">
+      <div class="brand">CS Tracker</div>
+      <div id="me" class="me"></div>
+      <div class="sync">
+        <span id="syncStatus" class="muted"></span>
+        <button id="syncBtn" type="button">Sync now</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="setup" class="card setup"></section>
+
+      <div class="filters">
+        <div class="seg" id="sourceFilter" role="radiogroup" aria-label="Match source">
+          <button type="button" data-v="all">All</button>
+          <button type="button" data-v="faceit">FACEIT</button>
+          <button type="button" data-v="mm">Matchmaking</button>
+          <button type="button" data-v="demo">Demos</button>
+        </div>
+        <div class="seg" id="lastFilter" role="radiogroup" aria-label="Time range">
+          <button type="button" data-v="20">Last 20</button>
+          <button type="button" data-v="50">Last 50</button>
+          <button type="button" data-v="100">Last 100</button>
+          <button type="button" data-v="all">All time</button>
+        </div>
+      </div>
+
+      <section class="tiles" id="tiles" aria-live="polite"></section>
+
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2 id="trendTitle">Rating by match</h2>
+            <p class="muted small" id="trendSubtitle">Oldest to newest, with a 10-match rolling average</p>
+          </div>
+          <div class="seg small" id="metricFilter" role="radiogroup" aria-label="Metric">
+            <button type="button" data-v="rating">Rating</button>
+            <button type="button" data-v="adr">ADR</button>
+            <button type="button" data-v="kd">K/D</button>
+            <button type="button" data-v="hs">HS%</button>
+          </div>
+        </div>
+        <div id="trendChart" class="chart"></div>
+      </section>
+
+      <div class="grid2">
+        <section class="card">
+          <h2>Maps</h2>
+          <div class="table-wrap"><table id="maps" class="data"></table></div>
+        </section>
+        <section class="card" id="eloCard">
+          <h2>FACEIT Elo</h2>
+          <p class="muted small" id="eloSubtitle"></p>
+          <div id="eloChart" class="chart"></div>
+        </section>
+      </div>
+
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>Matches</h2>
+            <p class="muted small">Click a match for the full scoreboard</p>
+          </div>
+          <form id="shareCodeForm" class="sharecode" autocomplete="off">
+            <label for="shareCode" class="muted small">Add a match by share code</label>
+            <input id="shareCode" name="code" placeholder="CSGO-xxxxx-xxxxx-xxxxx-xxxxx-xxxxx" spellcheck="false" />
+            <button type="submit">Add</button>
+            <span id="shareCodeMsg" class="muted small" role="status"></span>
+          </form>
+        </div>
+        <div class="table-wrap"><table id="matches" class="data matches"></table></div>
+      </section>
+
+      <section class="card">
+        <details>
+          <summary>Sync log</summary>
+          <ul id="log" class="log"></ul>
+        </details>
+      </section>
+    </main>
+
+    <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
